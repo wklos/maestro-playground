@@ -1,0 +1,3 @@
+output.contactsListPage = {
+    addButton: 'Add'
+}

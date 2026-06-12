@@ -1,0 +1,8 @@
+appId: com.apple.MobileAddressBook
+---
+- runScript:
+    file: ContactsListPage.js
+- runScript:
+    file: NewContactFormPage.js
+- runScript:
+    file: ContactDetailPage.js

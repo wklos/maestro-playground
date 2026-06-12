@@ -1,0 +1,81 @@
+appId: com.android.chrome
+name: "DuckDuckGo - Search Maestro Blog (Android Chrome)"
+tags:
+  - chrome
+  - android
+  - search
+  - smoke
+---
+# 1. Launch Chrome (stopApp preserves post-FRE state on repeated runs)
+- launchApp:
+    stopApp: true
+    label: "Launch Chrome"
+
+# 2. Handle Chrome first-run dialogs — only appear on fresh install
+- runFlow:
+    when:
+      visible: "Use without an account"
+    commands:
+      - tapOn:
+          text: "Use without an account"
+          label: "Dismiss Chrome sign-in screen"
+
+- runFlow:
+    when:
+      visible: "No thanks"
+    commands:
+      - tapOn:
+          text: "No thanks"
+          label: "Dismiss ad privacy consent"
+
+- runFlow:
+    when:
+      visible: "Got it"
+    commands:
+      - tapOn:
+          text: "Got it"
+          label: "Dismiss ad privacy notice"
+
+# 3. Open DuckDuckGo and tap the search field
+- openLink: "https://duckduckgo.com"
+
+- tapOn:
+    text: "Search with DuckDuckGo"
+    label: "Tap DuckDuckGo search input"
+
+- inputText: "maestro blog"
+
+- pressKey: Enter
+
+# 4. Confirm search was submitted and results page loaded
+- extendedWaitUntil:
+    visible: "maestro blog"
+    timeout: 10000
+    label: "Wait for search results page"
+
+- assertNotVisible:
+    text: "No results found"
+    label: "No error state on results page"
+
+# 5. Scroll to the maestro.dev/blog result — fails if not found within timeout,
+#    title below "maestro.dev" ensures both URL domain and title are in the same card
+- scrollUntilVisible:
+    element:
+      text: "Maestro Blog.*"
+      below: "maestro\\.dev"
+    direction: DOWN
+    timeout: 10000
+    speed: 40
+    label: "Scroll to maestro.dev/blog result"
+
+# 6. Tap the title that sits below its maestro.dev URL label
+- tapOn:
+    text: "Maestro Blog.*"
+    below: "maestro\\.dev"
+    label: "Tap maestro.dev/blog search result"
+
+# 7. Wait for and verify the page heading — fails if not visible within 15s
+- extendedWaitUntil:
+    visible: "The Maestro Blog"
+    timeout: 15000
+    label: "Verify 'The Maestro Blog' heading is displayed"

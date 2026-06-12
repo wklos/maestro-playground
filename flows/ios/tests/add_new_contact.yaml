@@ -1,0 +1,68 @@
+appId: com.apple.MobileAddressBook
+name: "Add New Contact"
+tags:
+  - contacts
+  - ios
+  - smoke
+---
+- runFlow:
+    file: ../elements/loadElements.yaml
+    label: "Load element selectors"
+
+- launchApp:
+    stopApp: true
+    label: "Launch Contacts app"
+
+- runScript:
+    file: ../utils/generateContactData.js
+    label: "Generate random contact data"
+
+# Contacts List
+- tapOn:
+    text: ${output.contactsListPage.addButton}
+    label: "Tap Add button"
+
+# New Contact Form
+- tapOn:
+    text: ${output.newContactFormPage.firstName}
+    label: "Tap First name field"
+- inputText: ${output.firstName}
+- pressKey: Enter
+
+- tapOn:
+    text: ${output.newContactFormPage.lastName}
+    label: "Tap Last name field"
+- inputText: ${output.lastName}
+- pressKey: Enter
+
+- tapOn:
+    text: ${output.newContactFormPage.addPhone}
+    label: "Expand phone field"
+- inputText: ${output.phone}
+- pressKey: Enter
+
+- tapOn:
+    text: ${output.newContactFormPage.doneButton}
+    label: "Save contact"
+
+# Contact Detail
+- extendedWaitUntil:
+    visible: ${output.fullName}
+    timeout: 5000
+    label: "Wait for contact detail view"
+
+- assertVisible:
+    text: ${output.phone}
+    label: "Contact card shows phone number"
+
+- tapOn:
+    text: ${output.contactDetailPage.backButton}
+    label: "Navigate back to contacts list"
+
+# Contacts List — verify new entry is present
+- scrollUntilVisible:
+    element:
+      text: ${output.fullName}
+    direction: DOWN
+    timeout: 10000
+    label: "Scroll to new contact in list"

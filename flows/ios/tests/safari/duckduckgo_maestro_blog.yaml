@@ -1,0 +1,56 @@
+appId: com.apple.mobilesafari
+name: "DuckDuckGo - Search Maestro Blog (iOS Safari)"
+tags:
+  - safari
+  - ios
+  - search
+  - smoke
+---
+# 1. Launch Safari
+- launchApp:
+    stopApp: true
+    label: "Launch Safari"
+
+# 2. Open DuckDuckGo and tap the search field
+- openLink: "https://duckduckgo.com"
+
+- tapOn:
+    text: "Search with DuckDuckGo"
+    label: "Tap DuckDuckGo search input"
+
+- inputText: "maestro blog"
+
+- pressKey: Enter
+
+# 3. Confirm search was submitted and results page loaded
+- extendedWaitUntil:
+    visible: "maestro blog"
+    timeout: 10000
+    label: "Wait for search results page"
+
+- assertNotVisible:
+    text: "No results found"
+    label: "No error state on results page"
+
+# 4. Scroll to the maestro.dev/blog result — fails if not found within timeout,
+#    title below "maestro.dev" ensures both URL and title are in the same card
+- scrollUntilVisible:
+    element:
+      text: "Maestro Blog.*"
+      below: "maestro\\.dev"
+    direction: DOWN
+    timeout: 10000
+    speed: 40
+    label: "Scroll to maestro.dev/blog result"
+
+# 5. Tap the title that sits below its maestro.dev URL label
+- tapOn:
+    text: "Maestro Blog.*"
+    below: "maestro\\.dev"
+    label: "Tap maestro.dev/blog search result"
+
+# 6. Wait for and verify the page heading — fails if not visible within 15s
+- extendedWaitUntil:
+    visible: "The Maestro Blog"
+    timeout: 15000
+    label: "Verify 'The Maestro Blog' heading is displayed"
